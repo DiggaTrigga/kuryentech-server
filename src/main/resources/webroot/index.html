@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Kuryentech Automated Electricity Billing and Monitoring System dashboard."
+    />
+    <title>Kuryentech Dashboard</title>
+    <link rel="stylesheet" href="/css/app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Kuryentech</h1>
+        <p class="subtitle">
+          Automated Electricity Billing and Monitoring System
+        </p>
+      </div>
+
+      <div class="server-badge" id="server-badge">Checking server...</div>
+    </header>
+
+    <main class="dashboard">
+      <section class="card">
+        <h2>Server Status</h2>
+
+        <p class="status-value" id="server-status">Checking...</p>
+
+        <p class="muted" id="server-details">
+          Waiting for server health response.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Connected Devices</h2>
+
+        <button id="btn-add-device" class="btn-primary">
+          + Simulate Device Connection
+        </button>
+
+        <p class="muted" id="device-count">0 devices registered.</p>
+
+        <ul class="device-list" id="device-list">
+          <li class="device-placeholder">Waiting for device data.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Telemetry</h2>
+
+        <button id="btn-simulate-telemetry" class="btn-primary">
+          + Simulate Telemetry
+        </button>
+
+        <p class="muted" id="telemetry-count">0 telemetry samples received.</p>
+
+        <ul class="telemetry-list" id="telemetry-list">
+          <li class="device-placeholder">Waiting for telemetry data.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Billing Engine</h2>
+
+        <p class="muted">
+          Tariff configuration, consumption aggregation, and billing statements
+          will appear here after the billing module is enabled.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Kuryentech Server · Preliminary development build
+    </footer>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>

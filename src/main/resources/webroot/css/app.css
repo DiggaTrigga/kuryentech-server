@@ -1,0 +1,245 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #081120;
+  --panel: rgba(15, 25, 45, 0.9);
+  --panel-border: rgba(120, 160, 255, 0.18);
+  --text: #e9efff;
+  --muted: #94a5c8;
+  --primary: #69b4ff;
+  --success: #38d07c;
+  --danger: #ff6a6a;
+  --warning: #ffb84d;
+
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(60, 110, 255, 0.18),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(60, 220, 170, 0.1),
+      transparent 26%
+    ),
+    var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(6, 12, 24, 0.75);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.server-badge {
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--panel-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.server-badge.online {
+  color: var(--success);
+  border-color: rgba(56, 208, 124, 0.35);
+  background: rgba(56, 208, 124, 0.08);
+}
+
+.server-badge.offline {
+  color: var(--danger);
+  border-color: rgba(255, 106, 106, 0.35);
+  background: rgba(255, 106, 106, 0.08);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: var(--primary);
+}
+
+.status-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.status-value.online {
+  color: var(--success);
+}
+
+.status-value.offline {
+  color: var(--danger);
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.device-list {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.device-placeholder {
+  color: var(--muted);
+}
+
+.footer {
+  padding: 18px 24px 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Device Management UI */
+.btn-primary {
+  background: var(--primary);
+  color: #081120;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 12px;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.device-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--panel-border);
+}
+.device-item:last-child {
+  border-bottom: none;
+}
+
+.device-info {
+  display: flex;
+  flex-direction: column;
+}
+.device-name {
+  font-weight: 600;
+  color: var(--text);
+}
+.device-id {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-family: monospace;
+}
+
+.device-status {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+.device-item.online .device-status {
+  color: var(--success);
+  background: rgba(56, 208, 124, 0.15);
+}
+.device-item.offline .device-status {
+  color: var(--danger);
+  background: rgba(255, 106, 106, 0.15);
+}
+
+.telemetry-list {
+  margin: 12px 0 0;
+  padding-left: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.telemetry-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.telemetry-item:last-child {
+  border-bottom: none;
+}
+
+.telemetry-device {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.telemetry-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+}
+
+.telemetry-time {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
